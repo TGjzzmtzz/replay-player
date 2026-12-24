@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Replays</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    background: #181818;
+}
+
+.player {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+video {
+    width: 100%;
+    max-height: 75vh;
+    background: black;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎬 Game Replays</header>
+
+<div class="player">
+    <video id="video" controls playsinline preload="metadata">
+    </video>
+</div>
+
+<footer>
+    18+ | Juega responsablemente.
+</footer>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const base =
+"https://zaxidlbgabuaovfkdszd.supabase.co/storage/v1/object/public/replays/";
+
+const params = new URLSearchParams(window.location.search);
+
+const replay =
+    tg?.initDataUnsafe?.start_param ||
+    params.get("replay") ||
+    "bonus1_compressed";
+
+if (/^[a-zA-Z0-9_-]+$/.test(replay)) {
+    document.getElementById("video").src =
+        base + replay + ".mp4";
+}
+</script>
+
+</body>
+</html>
